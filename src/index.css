@@ -1,0 +1,203 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ivory: #FFF8F2;
+  --color-paper: #FFFDF9;
+  --color-blush: #FCE4EC;
+  --color-rose: #D98C9B;
+  --color-burgundy: #762F45;
+  --color-burgundy-deep: #5B2133;
+  --color-gold: #D4B896;
+  --color-ink: #3A252B;
+  --color-ink-muted: #7A5E66;
+
+  --font-serif: "Cormorant Garamond", "Playfair Display", Georgia, serif;
+  --font-editorial: "Playfair Display", "Cormorant Garamond", Georgia, serif;
+  --font-script: "Dancing Script", cursive;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #FFF8F2;
+    color: #3A252B;
+    font-family: var(--font-sans);
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: #FFF8F2;
+    position: relative;
+  }
+
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+}
+
+/* Subtle archival warm paper texture + fine film grain */
+.paper-grain {
+  background-color: #FFF8F2;
+  background-image:
+    radial-gradient(rgba(118, 47, 69, 0.03) 1px, transparent 0),
+    radial-gradient(rgba(212, 184, 150, 0.05) 1px, transparent 0);
+  background-size: 28px 28px;
+  background-position: 0 0, 14px 14px;
+}
+
+.film-grain-overlay {
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.032'/%3E%3C/svg%3E");
+}
+
+/* Sandy texture specifically for Chapter 09 — Sepatu Berpasir */
+.sandy-canvas {
+  background-color: #FBF3E9;
+  background-image:
+    radial-gradient(circle at 20% 25%, rgba(212, 184, 150, 0.22) 0%, transparent 45%),
+    radial-gradient(circle at 82% 75%, rgba(217, 140, 155, 0.14) 0%, transparent 45%),
+    radial-gradient(rgba(166, 133, 96, 0.11) 0.9px, transparent 0.9px);
+  background-size: 100% 100%, 100% 100%, 16px 16px;
+}
+
+/* Polaroid frame styling */
+.polaroid-frame {
+  background: #FFFDF9;
+  box-shadow:
+    0 18px 42px -18px rgba(58, 37, 43, 0.18),
+    0 4px 12px -4px rgba(58, 37, 43, 0.08),
+    inset 0 0 0 1px rgba(212, 184, 150, 0.25);
+}
+
+/* Subtle washi tape accent */
+.washi-tape {
+  background: linear-gradient(
+    90deg,
+    rgba(212, 184, 150, 0.42) 0%,
+    rgba(252, 228, 236, 0.55) 50%,
+    rgba(212, 184, 150, 0.42) 100%
+  );
+  backdrop-filter: blur(1px);
+  box-shadow: 0 1px 3px rgba(58, 37, 43, 0.08);
+}
+
+/* Keyframes for gentle ambient animations */
+@keyframes floatHeartSlow {
+  0% {
+    transform: translateY(0) translateX(0) rotate(0deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: var(--heart-opacity, 0.22);
+  }
+  85% {
+    opacity: var(--heart-opacity, 0.22);
+  }
+  100% {
+    transform: translateY(-105vh) translateX(var(--heart-drift, 24px)) rotate(18deg);
+    opacity: 0;
+  }
+}
+
+@keyframes gentlePulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.14);
+  }
+}
+
+@keyframes twinkleStar {
+  0%, 100% {
+    opacity: 0.25;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.15);
+  }
+}
+
+@keyframes petalFall {
+  0% {
+    transform: translateY(-10vh) translateX(0) rotate(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.92;
+  }
+  88% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translateY(108vh) translateX(var(--petal-drift, 60px)) rotate(var(--petal-rot, 360deg));
+    opacity: 0;
+  }
+}
+
+@keyframes sparkleBurst {
+  0% {
+    transform: translate(0, 0) scale(0.3);
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--dx, 0px), var(--dy, -60px)) scale(1.1);
+    opacity: 0;
+  }
+}
+
+.animate-float-heart {
+  animation: floatHeartSlow var(--heart-duration, 18s) linear infinite;
+  animation-delay: var(--heart-delay, 0s);
+}
+
+.animate-gentle-pulse {
+  animation: gentlePulse 2.4s ease-in-out infinite;
+}
+
+.animate-twinkle {
+  animation: twinkleStar var(--twinkle-duration, 3.2s) ease-in-out infinite;
+  animation-delay: var(--twinkle-delay, 0s);
+}
+
+.animate-petal-fall {
+  animation: petalFall var(--petal-duration, 7s) linear forwards;
+  animation-delay: var(--petal-delay, 0s);
+}
+
+.animate-sparkle-burst {
+  animation: sparkleBurst 1.15s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #FFF8F2;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(217, 140, 155, 0.45);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(118, 47, 69, 0.55);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-float-heart,
+  .animate-gentle-pulse,
+  .animate-twinkle,
+  .animate-petal-fall,
+  .animate-sparkle-burst {
+    animation: none !important;
+  }
+}

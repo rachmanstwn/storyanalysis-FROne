@@ -1,0 +1,6 @@
+{
+  "name": "Of All the Futures I Imagined, I'm Glad It Was You.",
+  "description": "A romantic birthday love story and digital scrapbook dedicated to Fenny from Rachman.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
